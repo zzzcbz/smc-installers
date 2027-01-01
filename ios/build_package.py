@@ -1,6 +1,6 @@
 """Build both 0.4.3 Windows packages from allowlisted, pinned offline inputs.
 
-Release script (original: 卟啉君). iLoader pins updated to 2.4.8 by 王八、寒枭.
+Release script (original: 卟啉君). iLoader pins updated to 2.4.9 by 王八、寒枭.
 """
 
 import hashlib
@@ -64,15 +64,15 @@ DELIVERED_DOCS = ('从这里开始.txt', '使用说明.txt', '小更新使用说
 SAVE_BRIDGE_NAME = 'SMC-Save-Bridge-offline.html'
 LOADER_REPLACEMENTS = {
     'tools/iloader-windows-x64.exe': (
-        ROOT / 'upstream-v2.4.8-setup.exe',
-        6587796, '86ecaf74112a3bc210c49b129a01978edc20e93dc00f2e28081bc8cc3346ecb6',
+        ROOT / 'upstream-v2.4.9-setup.exe',
+        6586331, '3ab7c601cd4c96c4155a4c06e1edaef40e1b10340a337d1b2e11874ac6b251a4',
     ),
     'tools/iloader-runtime-windows-x64.exe': (
         ROOT / 'runtime-verified' / 'iloader.exe',
-        26146816, '42bc14e7d2c7bb8d7d3c8bf7af016e4f88f82ee8e0ffde997ad0c72dd6e781d2',
+        26147328, 'd23412fc4223daa61f13d1a9e20fe068a62032b8f59206b8238600ce8df58793',
     ),
     'licenses/iloader-MIT.txt': (
-        ROOT / 'upstream-v2.4.8-LICENSE.txt',
+        ROOT / 'upstream-v2.4.9-LICENSE.txt',
         1063, 'c6e929e3490b6475e382b4f74aaddd068deb3bf27cca2109821591e692dfcb3b',
     ),
 }
@@ -410,7 +410,7 @@ def release():
 def verify_edition(directory, reports, base):
     options = {'directory': directory, 'reports': reports}
     tools = program_check(['--inspect-tools', str(base)], 'tools.json', **options)
-    require(tools['loader_version'] == '2.4.8' and tools['compact'] is (directory == UPDATE)
+    require(tools['loader_version'] == '2.4.9' and tools['compact'] is (directory == UPDATE)
             and tools['tools']['iloader_runtime'] == 'iloader-runtime-windows-x64.exe'
             and tools['offline_help_matches_ui'] is True and tools['device_operations'] == 0
             and len(tools['components']) == 3, 'TOOL_REPORT')

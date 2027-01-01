@@ -495,7 +495,7 @@ class GuideTests(unittest.TestCase):
         guide.show_notice=Mock()
         guide.open_loader(Path('game.ipa'))
         notice=guide.show_notice.call_args.args[0]
-        self.assertIn('2.4.8',notice)
+        self.assertIn(core.current_loader_version(),notice)
         # the tip keeps the concrete error and classifies the four causes instead of
         # unconditionally blaming an outdated iLoader
         for word in ('Apple ID','登录报错','错误码'):

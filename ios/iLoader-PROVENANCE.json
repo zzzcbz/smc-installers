@@ -1,41 +1,41 @@
 {
-  "version": "2.4.8",
-  "verified_date": "2026-12-28",
-  "official_release": "https://github.com/nab138/iloader/releases/tag/v2.4.8",
-  "published_digests": "https://github.com/nab138/iloader/releases/expanded_assets/v2.4.8",
-  "source": "https://github.com/nab138/iloader/tree/v2.4.8",
+  "version": "2.4.9",
+  "verified_date": "2027-01-01",
+  "official_release": "https://github.com/nab138/iloader/releases/tag/v2.4.9",
+  "published_digests": "https://github.com/nab138/iloader/releases/expanded_assets/v2.4.9",
+  "source": "https://github.com/nab138/iloader/tree/v2.4.9",
   "license": {
     "package_path": "licenses/iloader-MIT.txt",
-    "url": "https://raw.githubusercontent.com/nab138/iloader/v2.4.8/LICENSE",
+    "url": "https://raw.githubusercontent.com/nab138/iloader/v2.4.9/LICENSE",
     "sha256": "c6e929e3490b6475e382b4f74aaddd068deb3bf27cca2109821591e692dfcb3b",
     "note": "MIT license text for nab138; unchanged from the bundled 2.4.5 copy."
   },
   "setup": {
     "package_path": "tools/iloader-windows-x64.exe",
-    "url": "https://github.com/nab138/iloader/releases/download/v2.4.8/iloader-windows-x64.exe",
-    "bytes": 6587796,
-    "sha256": "86ecaf74112a3bc210c49b129a01978edc20e93dc00f2e28081bc8cc3346ecb6",
+    "url": "https://github.com/nab138/iloader/releases/download/v2.4.9/iloader-windows-x64.exe",
+    "bytes": 6586331,
+    "sha256": "3ab7c601cd4c96c4155a4c06e1edaef40e1b10340a337d1b2e11874ac6b251a4",
     "authenticode": "NotSigned",
     "digest_matches_github_release_api": true
   },
   "runtime": {
     "package_path": "tools/iloader-runtime-windows-x64.exe",
-    "bytes": 26146816,
-    "sha256": "42bc14e7d2c7bb8d7d3c8bf7af016e4f88f82ee8e0ffde997ad0c72dd6e781d2",
+    "bytes": 26147328,
+    "sha256": "d23412fc4223daa61f13d1a9e20fe068a62032b8f59206b8238600ce8df58793",
     "authenticode": "NotSigned",
-    "file_version": "2.4.8",
+    "file_version": "2.4.9",
     "unchanged_member_path": "iloader.exe",
     "cabinet_member": "Path",
-    "msi_url": "https://github.com/nab138/iloader/releases/download/v2.4.8/iloader-windows-x64.msi",
+    "msi_url": "https://github.com/nab138/iloader/releases/download/v2.4.9/iloader-windows-x64.msi",
     "msi_bytes": 9711616,
-    "msi_sha256": "7f815d1028060b366a163a36b7ea60d58c8bae715666e27ce14b79e975d576c4",
+    "msi_sha256": "6171300fe26c85b6d6c505046f5ed59ae13b04a763acf17c578b9f68062b382e",
     "msi_digest_matches_github_release_api": true,
-    "verified": "The CAB member 'Path' inside the official 2.4.8 MSI was extracted and its SHA-256 equals this bundled runtime. The runtime also equals the iloader.exe in the iloader-2.4.8 runtime folder used for the local build."
+    "verified": "The CAB member 'Path' inside the official 2.4.9 MSI was extracted and its SHA-256 equals this bundled runtime. The runtime also equals the iloader.exe in the iloader-2.4.9 runtime folder used for the local build."
   },
   "revision": {
-    "edition": "iLoader 2.4.8 revision",
+    "edition": "iLoader 2.4.9 revision",
     "original": "卟啉君",
     "modified_by": "王八、寒枭",
-    "changes": "iLoader updated to 2.4.8 (setup/runtime pins, provenance, texts, diagnostics, docs); mecha HUD interface and click feedback; mecha cut-in page transitions with selectable/custom backgrounds; read-only device profile, minimum-requirement and storage checks; first-launch guide; step fixes; detailed 使用说明.txt added."
+    "changes": "iLoader updated to 2.4.9 (setup/runtime pins, provenance, texts, diagnostics, docs); mecha HUD interface and click feedback; mecha cut-in page transitions with selectable/custom backgrounds; read-only device profile, minimum-requirement and storage checks; first-launch guide; step fixes; detailed 使用说明.txt added."
   }
 }

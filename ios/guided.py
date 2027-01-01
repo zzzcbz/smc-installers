@@ -1,6 +1,6 @@
 """Foreground Chinese step-by-step installer. No credential collection or hidden installs.
 
-Original work: 卟啉君. Revision for iLoader 2.4.8 and UI/flow fixes: 王八、寒枭.
+Original work: 卟啉君. Revision for iLoader 2.4.9 and UI/flow fixes: 王八、寒枭.
 """
 import argparse
 import asyncio
@@ -30,7 +30,7 @@ VPN_MISSING=('没有检测到本地连接工具「猫咪」（LocalDevVPN）。�
              '请返回首页，点「只配置续签」→「电脑续签」。曾下载过的玩家可先到苹果商店的已购项目里尝试恢复。')
 CREATOR_PAGE='https://space.bilibili.com/226055035'
 CREATOR_SUPPORT=(
-    '原创 卟啉君制作 · 本修订版由 王八、寒枭 修改（更新 iLoader 至 2.4.8、优化界面并修正步骤问题）\n'
+    f'原创 卟啉君制作 · 本修订版由 王八、寒枭 修改（更新 iLoader 至 {core.current_loader_version()}、优化界面并修正步骤问题）\n'
     'B 站个人空间：' + CREATOR_PAGE + '\n\n'
     '如果教程帮到了你，欢迎点赞、投币、关注。主页如有「充电」入口，也可以自愿打赏支持原创作者。\n'
     '安装器和教程免费使用。现在打开个人空间吗？'
@@ -603,7 +603,7 @@ class Guide:
                            anchor='w',fill='#6fd7ea',font=(Y,9))
         # right side: chips + credits + links
         rx=W-18
-        for text,color in (('v0.4.3','#7e95ab'),('iLoader '+core.current_loader_version(),CYAN),('修订版 r12',ORANGE_HOT)):
+        for text,color in (('v0.4.3','#7e95ab'),('iLoader '+core.current_loader_version(),CYAN),('修订版 r13',ORANGE_HOT)):
             tid=canvas.create_text(rx-10,19,text=text,anchor='e',fill=color,font=(L,9,'bold'))
             bb=canvas.bbox(tid);left=bb[0]-10
             poly=canvas.create_polygon(self._chamfer(left,10,rx,29,4),fill='#16283a',outline=color,width=1)
@@ -3338,7 +3338,7 @@ class FirstRunIntro:
         text.tag_configure('tag', font=(Y, 9, 'bold'), foreground=ORANGE_HOT)
         lines = [
             ('欢迎使用 CROW 安装助手（乌鸦服 iPhone / iPad 安装向导）', 'h1'),
-            ('原创：卟啉君    修改者：王八、寒枭    随包 iLoader 2.4.8', 'credit'),
+            (f'原创：卟啉君    修改者：王八、寒枭    随包 iLoader {core.current_loader_version()}', 'credit'),
             ('这份介绍只在第一次启动时出现。请花 1 分钟看完下面的关键提醒，倒计时结束后点右下角按钮即可进入主页面。', 'body'),
             ('一、首页左上角会自动识别你的手机', 'h2'),
             ('· 用能传数据的数据线连接 iPhone / iPad，解锁并停在主屏幕；弹出「信任此电脑」时点信任并输入锁屏密码。', 'body'),
@@ -3347,7 +3347,7 @@ class FirstRunIntro:
             ('二、第一次安装游戏：走橙色卡片 01', 'h2'),
             ('① 点首页橙色大卡片 01「用 iLoader 安装游戏」，向导会先校验随包游戏和工具，再检查电脑组件。', 'body'),
             ('② 第 2 步「连接设备」会自动做设备体检：系统 ≥ iOS/iPadOS 13.0、内存 ≥ 3 GB、可用储存 ≥ 8.6 GB（建议 12 GB）、电量 ≥ 20%。', 'body'),
-            ('③ 按屏幕 6 步提示走：连接设备 → 在随包 iLoader 2.4.8 里亲自登录 Apple 账户并导入游戏 → 首次打开游戏 → 导入 24 项离线资源。', 'body'),
+            (f'③ 按屏幕 6 步提示走：连接设备 → 在随包 iLoader {core.current_loader_version()} 里亲自登录 Apple 账户并导入游戏 → 首次打开游戏 → 导入 24 项离线资源。', 'body'),
             ('④ 已经用全能签装好游戏、只想补资源：点卡片 02「已用全能签安装，只导入资源」，不需要登录 iLoader。', 'body'),
             ('三、续签与账号保护', 'h2'),
             ('· 游戏能玩后，点卡片 03「只配置续签」按提示续签；免费签名通常 7 天，到期前完成续签。', 'body'),

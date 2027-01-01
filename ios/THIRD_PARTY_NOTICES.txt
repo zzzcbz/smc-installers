@@ -1,7 +1,7 @@
 Crow iOS Guided Installer 0.4.3 is GPL-3.0-or-later. See source/ for the corresponding code.
 The full package includes the public game IPA and expansion archive at the user's request. The update uses those files from an existing package. Their original rights remain with the original owners. No user's account, pairing or backup data is included.
-iLoader 2.4.8 is MIT licensed. Official source https://github.com/nab138/iloader/tree/v2.4.8 . The toolkit includes the official Windows x64 setup (v2.4.8) and the unmodified iLoader executable extracted from the official Windows x64 MSI (v2.4.8). Branding is retained with attribution. See sources/iLoader-PROVENANCE.json.
-Revision (iLoader 2.4.8, mecha UI, device checks, page transitions, first-launch guide and step fixes) by 王八、寒枭; original installer by 卟啉君. Original license and attribution are preserved.
+iLoader 2.4.9 is MIT licensed. Official source https://github.com/nab138/iloader/tree/v2.4.9 . The toolkit includes the official Windows x64 setup (v2.4.9) and the unmodified iLoader executable extracted from the official Windows x64 MSI (v2.4.9). Branding is retained with attribution. See sources/iLoader-PROVENANCE.json.
+Revision (iLoader 2.4.9, mecha UI, device checks, page transitions, first-launch guide and step fixes) by 王八、寒枭; original installer by 卟啉君. Original license and attribution are preserved.
 SideStore official nightly: public upstream asset; its license, source archive and pinned provenance accompany the package.
 LocalDevVPN is not distributed in this package. The optional phone refresh guide is for existing installations only. Developer update: https://github.com/jkcoxson/LocalDevVPN
 The full package includes original Apple iTunes 12.13.11.1 and Microsoft WebView2/VC installers. The update locates these in an existing full package when needed. Their own installers handle licensing and consent.

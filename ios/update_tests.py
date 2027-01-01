@@ -108,12 +108,51 @@ class UpdateTests(unittest.TestCase):
 
     def test_manifest_and_instructions_agree(self):
         manifest=core.load_manifest()
-        self.assertEqual((core.VERSION,core.LOADER_VERSION),('0.4.3','2.4.8'))
+        self.assertEqual((core.VERSION,core.LOADER_VERSION),('0.4.3','2.4.9'))
         self.assertTrue(onboarding.compatible(sample(),manifest))
         self.assertEqual(manifest['compatible']['name'],core.GAME_IPA)
         for key in ('iloader','iloader_runtime'):
             self.assertEqual(manifest['tools'][key]['version'],core.LOADER_VERSION)
         self.assertEqual(len(manifest['expansion_files']),24)
+
+    def test_iloader_pins_match_provenance_and_docs(self):
+        """Manifest pins, provenance record and shipped docs must name the same iLoader."""
+        here=Path(__file__).resolve().parent
+        manifest=core.load_manifest();tools=manifest['tools']
+        self.assertEqual(core.current_loader_version(),core.LOADER_VERSION)
+        self.assertEqual((tools['iloader']['version'],tools['iloader_runtime']['version']),
+                         (core.LOADER_VERSION,core.LOADER_VERSION))
+        for key in ('iloader','iloader_runtime'):
+            self.assertRegex(tools[key]['sha256'],r'^[0-9a-f]{64}$')
+            self.assertGreater(tools[key]['bytes'],0)
+        self.assertIn('/v'+core.LOADER_VERSION+'/',tools['iloader']['url'])
+        self.assertIn('/v'+core.LOADER_VERSION+'/',tools['iloader_runtime']['extracted_from']['url'])
+        prov=here/'iLoader-PROVENANCE.json'
+        if not prov.is_file():prov=here.parent/'sources'/'iLoader-PROVENANCE.json'
+        self.assertTrue(prov.is_file(),'iLoader provenance record must ship')
+        record=json.loads(prov.read_text(encoding='utf-8'))
+        self.assertEqual(record['version'],core.LOADER_VERSION)
+        self.assertEqual((record['setup']['bytes'],record['setup']['sha256']),
+                         (tools['iloader']['bytes'],tools['iloader']['sha256']))
+        self.assertEqual((record['runtime']['bytes'],record['runtime']['sha256']),
+                         (tools['iloader_runtime']['bytes'],tools['iloader_runtime']['sha256']))
+        self.assertEqual((record['runtime']['msi_bytes'],record['runtime']['msi_sha256']),
+                         (tools['iloader_runtime']['extracted_from']['bytes'],
+                          tools['iloader_runtime']['extracted_from']['sha256']))
+        docs=[here/'THIRD_PARTY_NOTICES.txt',here/'从这里开始.txt',here/'使用说明.txt',
+              here.parent/'docs'/'从这里开始.txt',here.parent/'使用说明.txt']
+        checked=0
+        for path in docs:
+            if not path.is_file():continue
+            checked+=1
+            text=path.read_text(encoding='utf-8-sig',errors='replace')
+            self.assertIn(core.LOADER_VERSION,text,path.name)
+            self.assertNotIn('2.4.8',text,path.name)
+        self.assertGreaterEqual(checked,2)
+        # the GUI must read the version from the manifest instead of hard-coding it
+        guided_src=(here/'guided.py').read_text(encoding='utf-8')
+        self.assertNotIn('2.4.8',guided_src)
+        self.assertIn('随包 iLoader {core.current_loader_version()}',guided_src)
 
     def test_missing_folder_and_account_have_distinct_help(self):
         for message in ('全能签开启文件访问','文件共享没开','我的 iPad 找不到游戏文件夹'):
@@ -1859,8 +1898,8 @@ def check_transition():
 
         # every real page title must fit the cut-in banner at the smallest supported width
         titles=('怎么给原游戏续签？','还差一个电脑组件，可从完整版安装','2 / 6  用数据线连接并解锁 iPhone 或 iPad',
-                '选你自己的设备','已找到：iPhone（iOS/iPadOS 18.2）','电脑续签  /  用 iLoader 2.4.8 覆盖安装',
-                '3 / 6  在 iLoader 2.4.8 中安装游戏','已核对原应用和账号文件','4 / 6  现在在设备上打开游戏一次，再划掉它',
+                '选你自己的设备','已找到：iPhone（iOS/iPadOS 18.2）',f'电脑续签  /  用 iLoader {core.current_loader_version()} 覆盖安装',
+                f'3 / 6  在 iLoader {core.current_loader_version()} 中安装游戏','已核对原应用和账号文件','4 / 6  现在在设备上打开游戏一次，再划掉它',
                 '5 / 6  正在准备导入资源','6 / 6  资源已导入，现在到设备上进游戏','全能签安装路径：资源导入已完成',
                 '本次游戏安装已完成','续签 1 / 6  覆盖修复 SideStore','续签 1 / 6  安装随包的 SideStore',
                 '续签 2 / 6  自动准备远程配对文件','续签 3 / 6  连接已装好的「猫咪」（LocalDevVPN）',

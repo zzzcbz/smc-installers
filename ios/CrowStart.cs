@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Standalone .NET Framework launcher: no Python or Apple/device operations.
-// Original launcher by 卟啉君; revision (iLoader 2.4.8 edition, UI/flow fixes) by 王八、寒枭.
+// Original launcher by 卟啉君; revision (iLoader 2.4.9 edition, UI/flow fixes) by 王八、寒枭.
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

@@ -4,7 +4,7 @@
 
 | 项目 | 当前基线 | 从哪里开始 |
 | --- | --- | --- |
-| [iPhone 与 iPad 安装向导](ios/) | 0.4.3，配套 iLoader 2.4.5 | [界面与按钮](ios/guided.py)、[新手说明](ios/onboarding.py)、[错误诊断](ios/diagnostics.py)、[设备操作](ios/device.py) |
+| [iPhone 与 iPad 安装向导](ios/) | 0.4.3，配套 iLoader 2.4.9 | [界面与按钮](ios/guided.py)、[新手说明](ios/onboarding.py)、[错误诊断](ios/diagnostics.py)、[设备操作](ios/device.py) |
 | [安装中心](center/) | 0.1.1 | [窗口和下载入口](center/Program.cs)、[安装包识别、解压和账号备份](center/HubCore.cs)、[版本清单示例](center/versions.example.json) |
 
 仓库提供开发源码、测试和随包文字说明。游戏安装包、资源、驱动和第三方程序需另行准备。玩家可先看[安装中心使用说明](center/使用说明.txt)、[苹果向导使用说明](ios/从这里开始.txt)或[小更新说明](ios/小更新使用说明.txt)。
@@ -25,7 +25,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -B guided.py
 ```
 
-基线有 97 项离线测试。遇到 `ModuleNotFoundError` 时，先确认安装依赖和运行测试用的是同一个虚拟环境。需要定位失败用例时，在 `ios` 目录执行以下命令。
+基线有 157 项离线测试。遇到 `ModuleNotFoundError` 时，先确认安装依赖和运行测试用的是同一个虚拟环境。需要定位失败用例时，在 `ios` 目录执行以下命令。
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m unittest tests guide_tests review_regressions update_tests

@@ -1,6 +1,6 @@
 """Local, read-only troubleshooting for the guided installer.
 
-Original work: 卟啉君. Revision for iLoader 2.4.8 and UI/flow fixes: 王八、寒枭.
+Original work: 卟啉君. Revision for iLoader 2.4.9 and UI/flow fixes: 王八、寒枭.
 """
 from dataclasses import dataclass
 import re
